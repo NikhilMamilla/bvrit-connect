@@ -30,15 +30,19 @@ app.get('/api/health', (req, res) => {
 // Error handling middleware
 app.use((error, req, res, next) => {
   console.error('Error:', error);
-  res.status(500).json({ 
-    error: 'Something went wrong!', 
-    message: error.message 
+  res.status(500).json({
+    error: 'Something went wrong!',
+    message: error.message
   });
 });
 
 // Start server
-app.listen(PORT, () => {
-  console.log(`🚀 Backend server running on http://localhost:${PORT}`);
-  console.log(`📧 Gmail configured for: ${process.env.GMAIL_USER}`);
-  console.log(`👨‍💼 Admin email: ${process.env.ADMIN_EMAIL}`);
-});
+if (require.main === module) {
+  app.listen(PORT, () => {
+    console.log(`🚀 Backend server running on http://localhost:${PORT}`);
+    console.log(`📧 Gmail configured for: ${process.env.GMAIL_USER}`);
+    console.log(`👨‍💼 Admin email: ${process.env.ADMIN_EMAIL}`);
+  });
+}
+
+module.exports = app;

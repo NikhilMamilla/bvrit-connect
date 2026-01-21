@@ -3,13 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { 
-  Card, 
-  CardContent, 
-  CardDescription, 
-  CardFooter, 
-  CardHeader, 
-  CardTitle 
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle
 } from '@/components/ui/card';
 import { FileText, Upload, CheckCircle, AlertCircle } from 'lucide-react';
 import { toast } from 'sonner';
@@ -37,7 +37,7 @@ const Verification = () => {
     if (user) {
       // Try to get user data from localStorage first (from registration)
       const storedUserData = localStorage.getItem('pending_alumni_data');
-      
+
       if (storedUserData) {
         const parsedData = JSON.parse(storedUserData);
         setUserData({
@@ -59,13 +59,13 @@ const Verification = () => {
   const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     if (e.target.files && e.target.files[0]) {
       const file = e.target.files[0];
-      
+
       // Validate file size (10MB limit)
       if (file.size > 10 * 1024 * 1024) {
         toast.error("File size must be less than 10MB");
         return;
       }
-      
+
       // Validate file type
       const allowedTypes = [
         'application/pdf',
@@ -75,12 +75,12 @@ const Verification = () => {
         'image/jpg',
         'image/png'
       ];
-      
+
       if (!allowedTypes.includes(file.type)) {
         toast.error("Please upload a valid file (PDF, DOC, DOCX, JPG, PNG)");
         return;
       }
-      
+
       setVerificationDocument(file);
       toast.success("File selected successfully!");
     }
@@ -88,7 +88,7 @@ const Verification = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
+
     if (!verificationDocument) {
       toast.error("Please upload a verification document.");
       return;
@@ -127,7 +127,7 @@ const Verification = () => {
       const timeoutId = setTimeout(() => controller.abort(), 5000); // 5 second timeout
 
       try {
-        const response = await fetch('http://localhost:5000/api/verification/submit', {
+        const response = await fetch('/api/verification/submit', {
           method: 'POST',
           body: formData,
           signal: controller.signal
@@ -149,11 +149,11 @@ const Verification = () => {
       } catch (fetchError) {
         clearTimeout(timeoutId);
         clearInterval(progressInterval);
-        
+
         // Since email is being received, we'll assume the submission was successful
         // and proceed to the next step regardless of fetch errors
         console.warn("Fetch failed but proceeding as email is being sent:", fetchError);
-        
+
         setUploadProgress(100);
         handleSuccessfulSubmission();
       }
@@ -162,7 +162,7 @@ const Verification = () => {
       console.error("Error in submission process:", error);
       setUploadProgress(0);
       setIsLoading(false);
-      
+
       // Fallback: if any error occurs, still proceed since email is working
       toast.info("Processing your submission...");
       setTimeout(() => {
@@ -182,12 +182,12 @@ const Verification = () => {
     };
 
     localStorage.setItem('current_user', JSON.stringify(verificationData));
-    
+
     // Remove pending data as it's now submitted
     localStorage.removeItem('pending_alumni_data');
 
     toast.success("Verification document submitted successfully! 🎉");
-    
+
     // Show success message with details
     setTimeout(() => {
       toast.info("Your document has been sent to the admin for review. You'll receive an email response within 1-2 business days.");
@@ -228,7 +228,7 @@ const Verification = () => {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-white to-blue-50">  
+    <div className="min-h-screen bg-gradient-to-b from-white to-blue-50">
       <div className="container mx-auto px-4 pt-24 pb-16">
         <div className="max-w-md mx-auto">
           <Card className="border-t-4 border-t-blue-600 shadow-md">
@@ -241,7 +241,7 @@ const Verification = () => {
                 Please upload a document to verify your alumni status. The document will be sent to our admin team for review.
               </CardDescription>
             </CardHeader>
-            
+
             <CardContent>
               {/* User Info Display */}
               <div className="mb-6 p-4 bg-gray-50 rounded-lg">
@@ -262,8 +262,8 @@ const Verification = () => {
                         <>
                           <Upload className="mx-auto h-12 w-12 text-gray-400" />
                           <div className="flex justify-center text-sm text-gray-600">
-                            <label 
-                              htmlFor="verificationDocument" 
+                            <label
+                              htmlFor="verificationDocument"
                               className="relative cursor-pointer rounded-md font-medium text-blue-600 hover:text-blue-500 transition-colors"
                             >
                               <span>Upload a file</span>
@@ -311,17 +311,17 @@ const Verification = () => {
                       <span>{uploadProgress}%</span>
                     </div>
                     <div className="w-full bg-gray-200 rounded-full h-2">
-                      <div 
+                      <div
                         className="bg-blue-600 h-2 rounded-full transition-all duration-300"
                         style={{ width: `${uploadProgress}%` }}
                       ></div>
                     </div>
                   </div>
                 )}
-              
-                <Button 
-                  type="submit" 
-                  className="w-full bg-blue-600 hover:bg-blue-700 h-11 mt-6 disabled:opacity-50" 
+
+                <Button
+                  type="submit"
+                  className="w-full bg-blue-600 hover:bg-blue-700 h-11 mt-6 disabled:opacity-50"
                   disabled={isLoading || !verificationDocument}
                 >
                   {isLoading ? (
@@ -338,7 +338,7 @@ const Verification = () => {
                 </Button>
               </form>
             </CardContent>
-            
+
             <CardFooter className="flex flex-col gap-4 border-t pt-6">
               <div className="flex items-start gap-2 text-xs text-gray-600">
                 <AlertCircle className="h-4 w-4 text-amber-500 mt-0.5 flex-shrink-0" />
